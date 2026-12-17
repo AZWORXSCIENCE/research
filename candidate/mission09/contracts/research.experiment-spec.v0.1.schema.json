@@ -1,0 +1,371 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://azworxscience.org/proposals/schemas/research.experiment-spec.v0.1.json",
+  "title": "PROPOSED Candidate Schema: research.experiment-spec.v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "schema_status",
+    "execution_implied",
+    "experiment_id",
+    "experiment_version",
+    "lifecycle_state",
+    "title",
+    "research_question",
+    "experiment_category",
+    "discipline",
+    "related_concepts",
+    "assumptions",
+    "model_references",
+    "uses_dataset",
+    "parameters",
+    "variables",
+    "measurements",
+    "expected_outcomes",
+    "independent_references",
+    "numerical_tolerances",
+    "resource_limits",
+    "methodology",
+    "known_limitations",
+    "source_citations",
+    "rights"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "research.experiment-spec.v0.1"
+    },
+    "schema_status": {
+      "const": "proposed"
+    },
+    "execution_implied": {
+      "const": false
+    },
+    "experiment_id": {
+      "type": "string",
+      "pattern": "^exp\\.[a-z0-9-]+\\.[a-z0-9-]+\\.v[0-9]+\\.[0-9]+$"
+    },
+    "experiment_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "lifecycle_state": {
+      "enum": [
+        "PROPOSED",
+        "APPROVED_FOR_EXECUTION",
+        "SUPERSEDED",
+        "WITHDRAWN"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 200
+    },
+    "research_question": {
+      "type": "string",
+      "minLength": 15
+    },
+    "experiment_category": {
+      "enum": [
+        "exploratory",
+        "confirmatory",
+        "numerical_verification",
+        "methodological"
+      ]
+    },
+    "hypothesis": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "discipline": {
+      "type": "string",
+      "minLength": 2
+    },
+    "related_concepts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "concept_id",
+          "repository",
+          "revision"
+        ],
+        "properties": {
+          "concept_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "minItems": 1
+    },
+    "model_references": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "repository",
+          "revision",
+          "path",
+          "symbol",
+          "sha256"
+        ],
+        "properties": {
+          "repository": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "uses_dataset": {
+      "type": "boolean"
+    },
+    "dataset_references": {
+      "type": "array"
+    },
+    "simulation_spec_ref": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "initial_conditions": {
+      "type": "array"
+    },
+    "parameters": {
+      "type": "array",
+      "minItems": 1
+    },
+    "variables": {
+      "type": "object",
+      "required": [
+        "independent",
+        "dependent",
+        "controlled"
+      ]
+    },
+    "measurements": {
+      "type": "array",
+      "minItems": 1
+    },
+    "expected_outcomes": {
+      "type": "object",
+      "required": [
+        "summary",
+        "quantitative_expectations"
+      ]
+    },
+    "independent_references": {
+      "type": "array",
+      "minItems": 1
+    },
+    "numerical_tolerances": {
+      "type": "object",
+      "required": [
+        "abs_tol",
+        "rel_tol",
+        "comparison_mode",
+        "rationale"
+      ]
+    },
+    "resource_limits": {
+      "type": "object",
+      "required": [
+        "offline_only",
+        "cpu_only",
+        "max_wall_time_s",
+        "max_memory_mb",
+        "max_steps_or_length"
+      ],
+      "properties": {
+        "offline_only": {
+          "const": true
+        },
+        "cpu_only": {
+          "const": true
+        },
+        "max_wall_time_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 300
+        },
+        "max_memory_mb": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 1024
+        },
+        "max_steps_or_length": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "methodology": {
+      "type": "object",
+      "required": [
+        "design_summary",
+        "protocol_steps",
+        "baseline_definition",
+        "refutation_or_failure_criteria"
+      ],
+      "properties": {
+        "design_summary": {
+          "type": "string",
+          "minLength": 10
+        },
+        "protocol_steps": {
+          "type": "array",
+          "minItems": 1
+        },
+        "baseline_definition": {
+          "type": "string",
+          "minLength": 5
+        },
+        "refutation_or_failure_criteria": {
+          "type": "array",
+          "minItems": 1
+        }
+      }
+    },
+    "potential_confounders": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "known_limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_citations": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "swhid_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "rights": {
+      "type": "object",
+      "required": [
+        "license",
+        "rights_review_status",
+        "human_participants",
+        "personal_data"
+      ],
+      "properties": {
+        "license": {
+          "type": "string"
+        },
+        "rights_review_status": {
+          "enum": [
+            "pending",
+            "cleared"
+          ]
+        },
+        "human_participants": {
+          "const": false
+        },
+        "personal_data": {
+          "const": false
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "experiment_category": {
+            "const": "confirmatory"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "hypothesis"
+        ],
+        "properties": {
+          "hypothesis": {
+            "type": "object",
+            "required": [
+              "statement",
+              "refutation_criteria"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "uses_dataset": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "dataset_references"
+        ],
+        "properties": {
+          "dataset_references": {
+            "type": "array",
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

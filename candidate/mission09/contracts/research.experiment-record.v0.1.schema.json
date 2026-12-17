@@ -1,0 +1,342 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://azworxscience.org/proposals/schemas/research.experiment-record.v0.1.json",
+  "title": "PROPOSED Candidate Schema: research.experiment-record.v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_id",
+    "schema_status",
+    "record_id",
+    "record_version",
+    "experiment_spec_ref",
+    "immutable_spec_revision",
+    "execution_id",
+    "execution_status",
+    "outcome_interpretation",
+    "execution_timestamp_utc",
+    "execution_environment",
+    "source_code_revisions",
+    "input_artifacts",
+    "random_seed",
+    "actual_parameters",
+    "deviations_from_spec",
+    "expected_results",
+    "observed_results",
+    "numerical_residuals",
+    "uncertainty",
+    "cross_lane_refs",
+    "output_artifacts",
+    "scientific_limitations",
+    "failure_or_inconclusive_details",
+    "evidence_level",
+    "reproduction_records",
+    "human_review",
+    "ai_provenance",
+    "rights"
+  ],
+  "properties": {
+    "contract_id": {
+      "const": "research.experiment-record.v0.1"
+    },
+    "schema_status": {
+      "const": "proposed"
+    },
+    "record_id": {
+      "type": "string",
+      "pattern": "^rec\\.[a-z0-9-]+\\.[a-z0-9-]+\\.[0-9]{4,}$"
+    },
+    "record_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "experiment_spec_ref": {
+      "type": "object",
+      "required": [
+        "experiment_id",
+        "experiment_version",
+        "spec_path",
+        "spec_sha256"
+      ],
+      "properties": {
+        "experiment_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "experiment_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "spec_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "spec_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "immutable_spec_revision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "execution_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "execution_status": {
+      "enum": [
+        "NOT_RUN",
+        "COMPLETED",
+        "FAILED",
+        "INCONCLUSIVE",
+        "ABORTED",
+        "INVALIDATED"
+      ]
+    },
+    "outcome_interpretation": {
+      "enum": [
+        "NOT_APPLICABLE",
+        "SUPPORTS_EXPECTATION",
+        "REFUTES_EXPECTATION",
+        "MIXED_OR_INCONCLUSIVE",
+        "EXECUTION_ERROR"
+      ]
+    },
+    "execution_timestamp_utc": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "execution_environment": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "source_code_revisions": {
+      "type": "array",
+      "minItems": 1
+    },
+    "input_artifacts": {
+      "type": "array"
+    },
+    "random_seed": {
+      "type": "object",
+      "required": [
+        "is_stochastic",
+        "seed",
+        "rng_implementation"
+      ]
+    },
+    "actual_parameters": {
+      "type": "object"
+    },
+    "deviations_from_spec": {
+      "type": "array"
+    },
+    "expected_results": {
+      "type": "object"
+    },
+    "observed_results": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "numerical_residuals": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "uncertainty": {
+      "type": "object",
+      "required": [
+        "classification",
+        "summary",
+        "type_a",
+        "type_b",
+        "numerical_bound",
+        "unavailable_reason"
+      ]
+    },
+    "cross_lane_refs": {
+      "type": "object",
+      "required": [
+        "validation_result_refs",
+        "benchmark_result_refs",
+        "simulation_result_refs",
+        "dataset_manifest_refs"
+      ]
+    },
+    "output_artifacts": {
+      "type": "array"
+    },
+    "scientific_limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "failure_or_inconclusive_details": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "evidence_level": {
+      "enum": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4"
+      ]
+    },
+    "reproduction_records": {
+      "type": "array"
+    },
+    "human_review": {
+      "type": "object",
+      "required": [
+        "status",
+        "reviewer_id",
+        "qualifications",
+        "review_date",
+        "scope",
+        "findings",
+        "limitations"
+      ]
+    },
+    "ai_provenance": {
+      "type": "object",
+      "required": [
+        "ai_assisted",
+        "tools_and_roles",
+        "verification_performed",
+        "human_reviewer_verified"
+      ]
+    },
+    "rights": {
+      "type": "object",
+      "required": [
+        "license",
+        "rights_review_status"
+      ]
+    },
+    "claim_links": {
+      "type": "array"
+    },
+    "correction_chain": {
+      "type": "object"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "execution_status": {
+            "const": "NOT_RUN"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "execution_id": {
+            "type": "null"
+          },
+          "execution_timestamp_utc": {
+            "type": "null"
+          },
+          "execution_environment": {
+            "type": "null"
+          },
+          "observed_results": {
+            "type": "null"
+          },
+          "numerical_residuals": {
+            "type": "null"
+          },
+          "outcome_interpretation": {
+            "const": "NOT_APPLICABLE"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_status": {
+            "const": "COMPLETED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "immutable_spec_revision": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "execution_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "execution_timestamp_utc": {
+            "type": "string",
+            "minLength": 10
+          },
+          "execution_environment": {
+            "type": "object",
+            "required": [
+              "python_version",
+              "os_platform",
+              "cpu_architecture",
+              "stdlib_only",
+              "packages",
+              "execution_command"
+            ]
+          },
+          "observed_results": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_status": {
+            "enum": [
+              "FAILED",
+              "INCONCLUSIVE",
+              "ABORTED"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "failure_or_inconclusive_details": {
+            "type": "object",
+            "required": [
+              "category",
+              "reason"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

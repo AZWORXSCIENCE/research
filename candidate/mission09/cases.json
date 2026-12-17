@@ -1,0 +1,939 @@
+[
+  {
+    "id": "AC-RES-001",
+    "contract_id": "research.experiment-spec.v0.1",
+    "category": "valid_experiment_specification",
+    "input": {
+      "contract_id": "research.experiment-spec.v0.1",
+      "schema_status": "proposed",
+      "execution_implied": false,
+      "experiment_id": "exp.physics.pendulum-verlet-energy-drift.v0.1",
+      "experiment_version": "0.1.0",
+      "lifecycle_state": "PROPOSED",
+      "title": "Symplectic Velocity Verlet Energy-Drift Scaling",
+      "research_question": "Does simulate_verlet_energy_drift match the O(dt^2) modified-Hamiltonian drift bound over 10 periods at theta0=pi/3 rad?",
+      "experiment_category": "numerical_verification",
+      "hypothesis": null,
+      "discipline": "physics",
+      "related_concepts": [
+        {
+          "concept_id": "physics.oscillations.simple-pendulum",
+          "repository": "physics",
+          "revision": "bd667b13729a9453057008b7325aedb71e62f21d"
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A1",
+          "statement": "Idealized frictionless planar point-mass pendulum with rigid massless rod.",
+          "domain_of_validity": "0 < |theta0_rad| < pi"
+        }
+      ],
+      "model_references": [
+        {
+          "repository": "physics",
+          "revision": "bd667b13729a9453057008b7325aedb71e62f21d",
+          "path": "concepts/simple-pendulum/examples.py",
+          "symbol": "simulate_verlet_energy_drift",
+          "sha256": null
+        }
+      ],
+      "uses_dataset": false,
+      "parameters": [
+        {
+          "name": "dt",
+          "value": 0.001,
+          "unit": "s",
+          "role": "independent"
+        }
+      ],
+      "variables": {
+        "independent": [
+          {
+            "name": "dt",
+            "unit": "s",
+            "description": "Time step"
+          }
+        ],
+        "dependent": [
+          {
+            "name": "max_rel_dE",
+            "unit": "1",
+            "description": "Max relative energy drift"
+          }
+        ],
+        "controlled": [
+          {
+            "name": "length_m",
+            "unit": "m",
+            "description": "Fixed at 1.0 m"
+          }
+        ]
+      },
+      "measurements": [
+        {
+          "metric_name": "max_rel_dE",
+          "definition": "max |E_k - E_0|/E_0",
+          "unit": "1",
+          "nullable": false
+        }
+      ],
+      "expected_outcomes": {
+        "summary": "Matches leading-order modified-Hamiltonian drift bound.",
+        "quantitative_expectations": [
+          {
+            "metric": "max_rel_dE",
+            "expected_value": 2.247357291667e-06,
+            "unit": "1"
+          }
+        ]
+      },
+      "independent_references": [
+        {
+          "ref_id": "oracle.verlet.pi-over-3",
+          "method": "modified_hamiltonian_asymptotic",
+          "values": {
+            "max_rel_dE": 2.247357291667e-06
+          },
+          "source_keys": [
+            "hairer2003"
+          ]
+        }
+      ],
+      "numerical_tolerances": {
+        "abs_tol": 1e-08,
+        "rel_tol": 0.01,
+        "comparison_mode": "asymptotic_bound",
+        "rationale": "Accounts for O(h^4) remainder and discrete grid sampling."
+      },
+      "resource_limits": {
+        "offline_only": true,
+        "cpu_only": true,
+        "max_wall_time_s": 10,
+        "max_memory_mb": 128,
+        "max_steps_or_length": 100000
+      },
+      "methodology": {
+        "design_summary": "Deterministic numerical verification against analytical modified Hamiltonian.",
+        "protocol_steps": [
+          "Verify pinned revision, populate SHA-256, and run offline post-activation."
+        ],
+        "baseline_definition": "Exact conservation dE=0 and O(dt^2) modified Hamiltonian.",
+        "refutation_or_failure_criteria": [
+          "Drift exceeds tolerance or exhibits secular growth."
+        ]
+      },
+      "known_limitations": [
+        "Idealized ODE model; not empirical physical validation."
+      ],
+      "source_citations": [
+        "azworx_physics_pendulum_2026",
+        "hairer2003"
+      ],
+      "rights": {
+        "license": "NOASSERTION",
+        "rights_review_status": "pending",
+        "human_participants": false,
+        "personal_data": false
+      }
+    },
+    "expected": {
+      "valid": true,
+      "errors": []
+    },
+    "abs_tol": 1e-08,
+    "rel_tol": 0.01
+  },
+  {
+    "id": "AC-RES-002",
+    "contract_id": "research.experiment-spec.v0.1",
+    "category": "invalid_experiment_specification",
+    "input": {
+      "contract_id": "research.experiment-spec.v0.1",
+      "schema_status": "proposed",
+      "execution_implied": false,
+      "experiment_id": "exp.engineering.confirmatory-missing-hyp.v0.1",
+      "experiment_version": "0.1.0",
+      "lifecycle_state": "PROPOSED",
+      "title": "Confirmatory Test Missing Hypothesis",
+      "research_question": "Does doubling step size halve accuracy?",
+      "experiment_category": "confirmatory",
+      "hypothesis": null,
+      "discipline": "engineering"
+    },
+    "expected_error": {
+      "valid": false,
+      "error_codes": [
+        "ERR_MISSING_HYPOTHESIS_FOR_CONFIRMATORY",
+        "ERR_MISSING_REQUIRED_FIELD"
+      ]
+    }
+  },
+  {
+    "id": "AC-RES-003",
+    "contract_id": "research.experiment-spec.v0.1",
+    "category": "missing_methodology",
+    "input": {
+      "contract_id": "research.experiment-spec.v0.1",
+      "schema_status": "proposed",
+      "execution_implied": false,
+      "experiment_id": "exp.ai.missing-methodology.v0.1",
+      "experiment_version": "0.1.0",
+      "lifecycle_state": "PROPOSED",
+      "title": "Regression Metrics Without Protocol",
+      "research_question": "How do MAE and RMSE behave on synthetic residuals?",
+      "experiment_category": "methodological",
+      "discipline": "artificial-intelligence",
+      "methodology": {
+        "design_summary": "",
+        "protocol_steps": [],
+        "baseline_definition": "",
+        "refutation_or_failure_criteria": []
+      }
+    },
+    "expected_error": {
+      "valid": false,
+      "error_codes": [
+        "ERR_MISSING_METHODOLOGY"
+      ]
+    }
+  },
+  {
+    "id": "AC-RES-004",
+    "contract_id": "research.experiment-spec.v0.1",
+    "category": "missing_model_provenance",
+    "input": {
+      "contract_id": "research.experiment-spec.v0.1",
+      "schema_status": "proposed",
+      "execution_implied": false,
+      "experiment_id": "exp.engineering.missing-model.v0.1",
+      "experiment_version": "0.1.0",
+      "lifecycle_state": "PROPOSED",
+      "title": "First Order Model Without Model Reference",
+      "research_question": "Does forward Euler converge linearly on the first-order ODE?",
+      "experiment_category": "numerical_verification",
+      "discipline": "engineering",
+      "model_references": []
+    },
+    "expected_error": {
+      "valid": false,
+      "error_codes": [
+        "ERR_MISSING_MODEL_PROVENANCE"
+      ]
+    }
+  },
+  {
+    "id": "AC-RES-005",
+    "contract_id": "research.experiment-spec.v0.1",
+    "category": "missing_dataset_references",
+    "input": {
+      "contract_id": "research.experiment-spec.v0.1",
+      "schema_status": "proposed",
+      "execution_implied": false,
+      "experiment_id": "exp.ai.missing-dataset.v0.1",
+      "experiment_version": "0.1.0",
+      "lifecycle_state": "PROPOSED",
+      "title": "Synthetic Regression Study Missing Dataset Pointer",
+      "research_question": "How sensitive is RMSE to a single synthetic outlier?",
+      "experiment_category": "methodological",
+      "discipline": "artificial-intelligence",
+      "uses_dataset": true,
+      "dataset_references": []
+    },
+    "expected_error": {
+      "valid": false,
+      "error_codes": [
+        "ERR_MISSING_DATASET_REFERENCES"
+      ]
+    }
+  },
+  {
+    "id": "AC-RES-006",
+    "contract_id": "research.experiment-spec.v0.1",
+    "category": "invalid_source_revision",
+    "input": {
+      "contract_id": "research.experiment-spec.v0.1",
+      "schema_status": "proposed",
+      "execution_implied": false,
+      "experiment_id": "exp.physics.unpinned-branch.v0.1",
+      "experiment_version": "0.1.0",
+      "lifecycle_state": "PROPOSED",
+      "title": "Pendulum Study Using Mutable Main Branch",
+      "research_question": "Does simulate_verlet_energy_drift conserve energy?",
+      "experiment_category": "numerical_verification",
+      "discipline": "physics",
+      "model_references": [
+        {
+          "repository": "physics",
+          "revision": "main",
+          "path": "concepts/simple-pendulum/examples.py",
+          "symbol": "simulate_verlet_energy_drift",
+          "sha256": null
+        }
+      ]
+    },
+    "expected_error": {
+      "valid": false,
+      "error_codes": [
+        "ERR_INVALID_GIT_REVISION_PIN"
+      ]
+    }
+  },
+  {
+    "id": "AC-RES-007",
+    "contract_id": "research.experiment-record.v0.1",
+    "category": "incorrect_artifact_hash",
+    "input": {
+      "contract_id": "research.experiment-record.v0.1",
+      "schema_status": "proposed",
+      "record_id": "rec.engineering.hash-mismatch.0001",
+      "record_version": "0.1.0",
+      "execution_status": "NOT_RUN",
+      "source_code_revisions": [
+        {
+          "repository": "engineering",
+          "revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+          "path": "concepts/system-modeling/examples.py",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ]
+    },
+    "expected_verified_sha256": "a710f81e5fb656e3546f6a242f50981fabc068d66b97a408f7a36dc160ddca7b",
+    "expected_error": {
+      "valid": false,
+      "error_codes": [
+        "ERR_SHA256_FORMAT_OR_MISMATCH"
+      ]
+    }
+  },
+  {
+    "id": "AC-RES-008",
+    "contract_id": "research.experiment-record.v0.1",
+    "category": "valid_not_run_record",
+    "input": {
+      "contract_id": "research.experiment-record.v0.1",
+      "schema_status": "proposed",
+      "record_id": "rec.ai.synthetic-regression-metrics.0001",
+      "record_version": "0.1.0",
+      "experiment_spec_ref": {
+        "experiment_id": "exp.ai.synthetic-regression-metrics-sensitivity.v0.1",
+        "experiment_version": "0.1.0",
+        "spec_path": "experiments/artificial-intelligence/synthetic-regression/spec.json",
+        "spec_sha256": null
+      },
+      "immutable_spec_revision": null,
+      "execution_id": null,
+      "execution_status": "NOT_RUN",
+      "outcome_interpretation": "NOT_APPLICABLE",
+      "execution_timestamp_utc": null,
+      "execution_environment": null,
+      "source_code_revisions": [
+        {
+          "repository": "artificial-intelligence",
+          "revision": "3d175dd286f0e83ee4102cf260f235e426e4dad4",
+          "path": "concepts/model-evaluation/examples.py",
+          "sha256": null
+        }
+      ],
+      "input_artifacts": [],
+      "random_seed": {
+        "is_stochastic": false,
+        "seed": null,
+        "rng_implementation": null
+      },
+      "actual_parameters": {
+        "regime_1_y_true": [
+          2.0,
+          4.0,
+          6.0,
+          8.0
+        ],
+        "regime_1_y_pred": [
+          2.5,
+          3.5,
+          6.5,
+          7.5
+        ],
+        "regime_2_y_true": [
+          1.0,
+          2.0,
+          3.0,
+          4.0
+        ],
+        "regime_2_y_pred": [
+          1.0,
+          2.0,
+          3.0,
+          6.0
+        ],
+        "regime_3_y_true": [
+          5.0,
+          5.0,
+          5.0
+        ],
+        "regime_3_y_pred": [
+          5.0,
+          5.0,
+          5.0
+        ]
+      },
+      "deviations_from_spec": [],
+      "expected_results": {
+        "regime_1": {
+          "mae": 0.5,
+          "mse": 0.25,
+          "rmse": 0.5,
+          "r2": 0.95
+        },
+        "regime_2": {
+          "mae": 0.5,
+          "mse": 1.0,
+          "rmse": 1.0,
+          "r2": 0.2
+        },
+        "regime_3": {
+          "mae": 0.0,
+          "mse": 0.0,
+          "rmse": 0.0,
+          "r2": null
+        }
+      },
+      "observed_results": null,
+      "numerical_residuals": null,
+      "uncertainty": {
+        "classification": "qualitative",
+        "summary": "Deterministic algebraic computation; binary64 rounding only (e.g. 1.0 - 4.0/5.0 = 0.19999999999999996).",
+        "type_a": null,
+        "type_b": "IEEE 754 binary64 machine epsilon 2.22e-16",
+        "numerical_bound": "abs_tol=1e-12, rel_tol=1e-12",
+        "unavailable_reason": null
+      },
+      "cross_lane_refs": {
+        "validation_result_refs": [],
+        "benchmark_result_refs": [],
+        "simulation_result_refs": [],
+        "dataset_manifest_refs": []
+      },
+      "output_artifacts": [],
+      "scientific_limitations": [
+        "NOT_RUN template; synthetic toy vectors do not establish empirical ML generalization."
+      ],
+      "failure_or_inconclusive_details": null,
+      "evidence_level": "L0",
+      "reproduction_records": [],
+      "human_review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "qualifications": null,
+        "review_date": null,
+        "scope": null,
+        "findings": null,
+        "limitations": null
+      },
+      "ai_provenance": {
+        "ai_assisted": true,
+        "tools_and_roles": [
+          "Candidate contract fixture"
+        ],
+        "verification_performed": "Exact algebraic expectation derived; repository execution NOT_RUN.",
+        "human_reviewer_verified": false
+      },
+      "rights": {
+        "license": "NOASSERTION",
+        "rights_review_status": "pending"
+      }
+    },
+    "expected": {
+      "valid": true,
+      "errors": []
+    },
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-12
+  },
+  {
+    "id": "AC-RES-009",
+    "contract_id": "research.experiment-record.v0.1",
+    "category": "successful_execution_record",
+    "input": {
+      "contract_id": "research.experiment-record.v0.1",
+      "schema_status": "proposed",
+      "record_id": "rec.fixture.completed-schema-check.0001",
+      "record_version": "0.1.0",
+      "experiment_spec_ref": {
+        "experiment_id": "exp.engineering.first-order-euler-convergence.v0.1",
+        "experiment_version": "0.1.0",
+        "spec_path": "fixtures/spec.json",
+        "spec_sha256": "a710f81e5fb656e3546f6a242f50981fabc068d66b97a408f7a36dc160ddca7b"
+      },
+      "immutable_spec_revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+      "execution_id": "fixture-run-0001",
+      "execution_status": "COMPLETED",
+      "outcome_interpretation": "SUPPORTS_EXPECTATION",
+      "execution_timestamp_utc": "2026-12-17T00:00:00Z",
+      "execution_environment": {
+        "python_version": "3.12.16",
+        "os_platform": "Linux-x86_64-fixture",
+        "cpu_architecture": "x86_64",
+        "stdlib_only": true,
+        "packages": [],
+        "execution_command": "python3 -m fixture_runner --spec fixtures/spec.json"
+      },
+      "source_code_revisions": [
+        {
+          "repository": "engineering",
+          "revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+          "path": "concepts/system-modeling/examples.py",
+          "sha256": "a710f81e5fb656e3546f6a242f50981fabc068d66b97a408f7a36dc160ddca7b"
+        }
+      ],
+      "input_artifacts": [],
+      "random_seed": {
+        "is_stochastic": false,
+        "seed": null,
+        "rng_implementation": null
+      },
+      "actual_parameters": {
+        "tau_s": 1.0,
+        "dt_s": 0.1,
+        "steps": 10
+      },
+      "deviations_from_spec": [],
+      "expected_results": {
+        "max_abs_error": 0.038402002143,
+        "mae": 0.027003284247,
+        "rmse": 0.029702458656
+      },
+      "observed_results": {
+        "max_abs_error": 0.038402002143,
+        "mae": 0.027003284247,
+        "rmse": 0.029702458656
+      },
+      "numerical_residuals": {
+        "max_abs_error_diff": 0.0,
+        "mae_diff": 0.0,
+        "rmse_diff": 0.0
+      },
+      "uncertainty": {
+        "classification": "qualitative",
+        "summary": "Validator schema conformance fixture only; binary64 arithmetic.",
+        "type_a": null,
+        "type_b": "IEEE 754 binary64 epsilon",
+        "numerical_bound": "abs_tol=1e-12, rel_tol=1e-12",
+        "unavailable_reason": null
+      },
+      "cross_lane_refs": {
+        "validation_result_refs": [],
+        "benchmark_result_refs": [],
+        "simulation_result_refs": [],
+        "dataset_manifest_refs": []
+      },
+      "output_artifacts": [
+        {
+          "path": "fixtures/out.json",
+          "sha256": "92a24b0939d7a78121d22ce5f9384e4b38f3d0625dc6c3deff8241b2de4d3d33"
+        }
+      ],
+      "scientific_limitations": [
+        "Synthetic fixture verifying COMPLETED schema structure only; not an executed run or scientific truth."
+      ],
+      "failure_or_inconclusive_details": null,
+      "evidence_level": "L0",
+      "reproduction_records": [],
+      "human_review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "qualifications": null,
+        "review_date": null,
+        "scope": null,
+        "findings": null,
+        "limitations": null
+      },
+      "ai_provenance": {
+        "ai_assisted": true,
+        "tools_and_roles": [
+          "Schema test fixture author"
+        ],
+        "verification_performed": "Static schema review only; NOT_RUN.",
+        "human_reviewer_verified": false
+      },
+      "rights": {
+        "license": "NOASSERTION",
+        "rights_review_status": "pending"
+      }
+    },
+    "expected": {
+      "valid": true,
+      "errors": []
+    },
+    "abs_tol": 1e-12,
+    "rel_tol": 1e-12
+  },
+  {
+    "id": "AC-RES-010",
+    "contract_id": "research.experiment-record.v0.1",
+    "category": "failed_execution_record",
+    "input": {
+      "contract_id": "research.experiment-record.v0.1",
+      "schema_status": "proposed",
+      "record_id": "rec.fixture.euler-unstable-failed.0001",
+      "record_version": "0.1.0",
+      "experiment_spec_ref": {
+        "experiment_id": "exp.engineering.first-order-euler-convergence.v0.1",
+        "experiment_version": "0.1.0",
+        "spec_path": "fixtures/spec_unstable.json",
+        "spec_sha256": "65f0d4a3d94fed4d6aaf8c9eb02fca6ac1dea982b8d8d4b27bb40003667540c5"
+      },
+      "immutable_spec_revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+      "execution_id": "fixture-run-failed-0001",
+      "execution_status": "FAILED",
+      "outcome_interpretation": "REFUTES_EXPECTATION",
+      "execution_timestamp_utc": "2026-12-17T00:00:00Z",
+      "execution_environment": {
+        "python_version": "3.12.16",
+        "os_platform": "Linux-x86_64-fixture",
+        "cpu_architecture": "x86_64",
+        "stdlib_only": true,
+        "packages": [],
+        "execution_command": "python3 -m fixture_runner --dt 2.5"
+      },
+      "source_code_revisions": [
+        {
+          "repository": "engineering",
+          "revision": "61f838a349dd2790f669644f6f86080a7750f0d3",
+          "path": "concepts/system-modeling/examples.py",
+          "sha256": "a710f81e5fb656e3546f6a242f50981fabc068d66b97a408f7a36dc160ddca7b"
+        }
+      ],
+      "input_artifacts": [],
+      "random_seed": {
+        "is_stochastic": false,
+        "seed": null,
+        "rng_implementation": null
+      },
+      "actual_parameters": {
+        "tau_s": 1.0,
+        "dt_s": 2.5,
+        "steps": 10
+      },
+      "deviations_from_spec": [],
+      "expected_results": {
+        "bounded_convergence": true
+      },
+      "observed_results": {
+        "x_euler_final_fixture": -113.330078125
+      },
+      "numerical_residuals": {
+        "diverged": true
+      },
+      "uncertainty": {
+        "classification": "unavailable",
+        "summary": "Divergent numerical instability at dt >= 2*tau.",
+        "type_a": null,
+        "type_b": null,
+        "numerical_bound": null,
+        "unavailable_reason": "Forward Euler violated stability threshold dt < 2*tau."
+      },
+      "cross_lane_refs": {
+        "validation_result_refs": [],
+        "benchmark_result_refs": [],
+        "simulation_result_refs": [],
+        "dataset_manifest_refs": []
+      },
+      "output_artifacts": [],
+      "scientific_limitations": [
+        "Synthetic fixture demonstrating preservation of negative/failed outcomes without suppression."
+      ],
+      "failure_or_inconclusive_details": {
+        "category": "numerical_instability",
+        "reason": "Explicit forward Euler step dt=2.5 s exceeded stability limit 2*tau=2.0 s, producing oscillatory divergence."
+      },
+      "evidence_level": "L0",
+      "reproduction_records": [],
+      "human_review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "qualifications": null,
+        "review_date": null,
+        "scope": null,
+        "findings": null,
+        "limitations": null
+      },
+      "ai_provenance": {
+        "ai_assisted": true,
+        "tools_and_roles": [
+          "Schema test fixture author"
+        ],
+        "verification_performed": "Static schema review only; NOT_RUN.",
+        "human_reviewer_verified": false
+      },
+      "rights": {
+        "license": "NOASSERTION",
+        "rights_review_status": "pending"
+      }
+    },
+    "expected": {
+      "valid": true,
+      "errors": []
+    }
+  },
+  {
+    "id": "AC-RES-011",
+    "contract_id": "research.experiment-record.v0.1",
+    "category": "inconclusive_result_record",
+    "input": {
+      "contract_id": "research.experiment-record.v0.1",
+      "schema_status": "proposed",
+      "record_id": "rec.fixture.inconclusive-band.0001",
+      "record_version": "0.1.0",
+      "experiment_spec_ref": {
+        "experiment_id": "exp.physics.pendulum-verlet-energy-drift.v0.1",
+        "experiment_version": "0.1.0",
+        "spec_path": "fixtures/spec_inconclusive.json",
+        "spec_sha256": "1de86b5e8e801875ea4717752740d8f355224886fc6e221b3e6d23e9177b7899"
+      },
+      "immutable_spec_revision": "bd667b13729a9453057008b7325aedb71e62f21d",
+      "execution_id": "fixture-run-inconclusive-0001",
+      "execution_status": "INCONCLUSIVE",
+      "outcome_interpretation": "MIXED_OR_INCONCLUSIVE",
+      "execution_timestamp_utc": "2026-12-17T00:00:00Z",
+      "execution_environment": {
+        "python_version": "3.12.16",
+        "os_platform": "Linux-x86_64-fixture",
+        "cpu_architecture": "x86_64",
+        "stdlib_only": true,
+        "packages": [],
+        "execution_command": "python3 -m fixture_runner --horizon-short"
+      },
+      "source_code_revisions": [
+        {
+          "repository": "physics",
+          "revision": "bd667b13729a9453057008b7325aedb71e62f21d",
+          "path": "concepts/simple-pendulum/examples.py",
+          "sha256": "8bb9183b07c4a6368723681250f802643b53ebcca300688311c4b19db5dfb440"
+        }
+      ],
+      "input_artifacts": [],
+      "random_seed": {
+        "is_stochastic": false,
+        "seed": null,
+        "rng_implementation": null
+      },
+      "actual_parameters": {
+        "n_steps": 10
+      },
+      "deviations_from_spec": [
+        {
+          "field": "n_steps",
+          "planned_value": 21532,
+          "actual_value": 10,
+          "rationale": "Fixture simulating truncated horizon insufficient to cross equilibrium."
+        }
+      ],
+      "expected_results": {
+        "max_rel_dE": 2.247357291667e-06
+      },
+      "observed_results": {
+        "max_rel_dE_fixture": 1e-09
+      },
+      "numerical_residuals": {
+        "horizon_incomplete": true
+      },
+      "uncertainty": {
+        "classification": "qualitative",
+        "summary": "Horizon too short to sample full oscillation phase.",
+        "type_a": null,
+        "type_b": "Phase truncation error dominates",
+        "numerical_bound": null,
+        "unavailable_reason": null
+      },
+      "cross_lane_refs": {
+        "validation_result_refs": [],
+        "benchmark_result_refs": [],
+        "simulation_result_refs": [],
+        "dataset_manifest_refs": []
+      },
+      "output_artifacts": [],
+      "scientific_limitations": [
+        "Truncated trajectory cannot test full-period energy oscillation bound."
+      ],
+      "failure_or_inconclusive_details": {
+        "category": "insufficient_observation_horizon",
+        "reason": "10 steps at dt=0.001 s cover less than 0.5 percent of one period, preventing decisive evaluation."
+      },
+      "evidence_level": "L0",
+      "reproduction_records": [],
+      "human_review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "qualifications": null,
+        "review_date": null,
+        "scope": null,
+        "findings": null,
+        "limitations": null
+      },
+      "ai_provenance": {
+        "ai_assisted": true,
+        "tools_and_roles": [
+          "Schema test fixture author"
+        ],
+        "verification_performed": "Static schema review only; NOT_RUN.",
+        "human_reviewer_verified": false
+      },
+      "rights": {
+        "license": "NOASSERTION",
+        "rights_review_status": "pending"
+      }
+    },
+    "expected": {
+      "valid": true,
+      "errors": []
+    }
+  },
+  {
+    "id": "AC-RES-012",
+    "contract_id": "research.experiment-record.v0.1",
+    "category": "missing_execution_evidence",
+    "input": {
+      "contract_id": "research.experiment-record.v0.1",
+      "schema_status": "proposed",
+      "record_id": "rec.fixture.completed-without-evidence.0001",
+      "record_version": "0.1.0",
+      "execution_status": "COMPLETED",
+      "execution_id": null,
+      "execution_timestamp_utc": null,
+      "execution_environment": null,
+      "observed_results": null
+    },
+    "expected_error": {
+      "valid": false,
+      "error_codes": [
+        "ERR_COMPLETED_MISSING_EXECUTION_EVIDENCE"
+      ]
+    }
+  },
+  {
+    "id": "AC-RES-013",
+    "contract_id": "research.experiment-record.v0.1",
+    "category": "expected_versus_observed_result_separation",
+    "input": {
+      "contract_id": "research.experiment-record.v0.1",
+      "schema_status": "proposed",
+      "record_id": "rec.fixture.conflated-results.0001",
+      "record_version": "0.1.0",
+      "execution_status": "NOT_RUN",
+      "expected_results": {
+        "mae": 0.5
+      },
+      "observed_results": {
+        "mae": 0.5
+      }
+    },
+    "expected_error": {
+      "valid": false,
+      "error_codes": [
+        "ERR_NOT_RUN_CONTAINS_OBSERVED_RESULTS",
+        "ERR_EXPECTED_OBSERVED_CONFLATION"
+      ]
+    },
+    "abs_tol": 0.0,
+    "rel_tol": 0.0
+  },
+  {
+    "id": "AC-RES-014",
+    "contract_id": "research.experiment-record.v0.1",
+    "category": "experiment_parameter_deviation",
+    "input": {
+      "contract_id": "research.experiment-record.v0.1",
+      "schema_status": "proposed",
+      "record_id": "rec.fixture.undocumented-deviation.0001",
+      "record_version": "0.1.0",
+      "execution_status": "COMPLETED",
+      "actual_parameters": {
+        "dt": 0.005,
+        "n_steps": 21532
+      },
+      "deviations_from_spec": []
+    },
+    "referenced_spec_parameters": {
+      "dt": 0.001,
+      "n_steps": 21532
+    },
+    "expected_error": {
+      "valid": false,
+      "error_codes": [
+        "ERR_UNDOCUMENTED_PARAMETER_DEVIATION"
+      ]
+    }
+  },
+  {
+    "id": "AC-RES-015",
+    "contract_id": "research.experiment-record.v0.1",
+    "category": "reproduction_record_consistency",
+    "input": {
+      "contract_id": "research.experiment-record.v0.1",
+      "schema_status": "proposed",
+      "record_id": "rec.fixture.invalid-l3-self-rerun.0001",
+      "record_version": "0.1.0",
+      "execution_status": "COMPLETED",
+      "evidence_level": "L3",
+      "reproduction_records": [
+        {
+          "reproducer_id": "github-actions-ci-bot",
+          "executor_type": "automated_ci",
+          "independent_from_original_team": false,
+          "date_utc": "2026-12-17T00:00:00Z",
+          "outcome": "matched",
+          "environment_summary": "Same CI runner"
+        }
+      ]
+    },
+    "expected_error": {
+      "valid": false,
+      "error_codes": [
+        "ERR_INVALID_REPRODUCTION_RECORD",
+        "ERR_UNSUPPORTED_EVIDENCE_LEVEL_PROMOTION"
+      ]
+    }
+  },
+  {
+    "id": "AC-RES-016",
+    "contract_id": "research.experiment-record.v0.1",
+    "category": "unsupported_evidence_level_promotion",
+    "input": {
+      "contract_id": "research.experiment-record.v0.1",
+      "schema_status": "proposed",
+      "record_id": "rec.fixture.invalid-l4-ai-review.0001",
+      "record_version": "0.1.0",
+      "execution_status": "COMPLETED",
+      "evidence_level": "L4",
+      "human_review": {
+        "status": "pending",
+        "reviewer_id": null,
+        "qualifications": null,
+        "review_date": null,
+        "scope": null,
+        "findings": null,
+        "limitations": null
+      },
+      "ai_provenance": {
+        "ai_assisted": true,
+        "tools_and_roles": [
+          "AI reviewer attempting unsupported L4 promotion"
+        ],
+        "verification_performed": "Automated check only",
+        "human_reviewer_verified": false
+      },
+      "rights": {
+        "license": "Apache-2.0",
+        "rights_review_status": "pending"
+      }
+    },
+    "expected_error": {
+      "valid": false,
+      "error_codes": [
+        "ERR_UNSUPPORTED_EVIDENCE_LEVEL_PROMOTION",
+        "ERR_SAFETY_OR_RIGHTS_VIOLATION"
+      ]
+    }
+  }
+]
