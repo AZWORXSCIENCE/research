@@ -1,0 +1,57 @@
+{
+  "archive_sha256": "bb402445066fab95fc13cfea1073c215721229793825a8080d0ed4c944337ad9",
+  "files": {
+    "ACCEPTANCE_CASES.json": "f5baa331fd0caeeb822e48009bb096bee1a9944f575f23245de3c48a634d802f",
+    "CONTRACT_PROPOSAL.json": "83901e2ed276274ad9e2fa9cf9c1a6d7a4fd7253fc00495cf09f81bb25457fe5",
+    "IMPLEMENTATION_HANDOFF.md": "476645ae4b1c83161c44bd8ec7fcfcfeeaa8e1af7ceb91214188e8fc125c4a9e",
+    "MANIFEST.json": "7f2acc45badbcb8856896504e5f1e44f1ef55ad9bc600e8d277813f78045cd34",
+    "REFERENCES.bib": "db0b1f33fe90428db475aaea36f1d12397b6d6391cdfdb1a7e9e620fb680b78e",
+    "RESEARCH_REPORT.md": "cf24607ca24ac1c9f5ff020fe7ee631dc7efb4ad7b88313b06ab164840ad22a6",
+    "REUSE_MATRIX.json": "3938c3d815dd8f47399df93632c411acbc580b3689e00853502c4e570cf1d6dc",
+    "RISK_REGISTER.md": "7e5b78e89db526d798608e9259021adb80f7089d4d262a0e2bbf66d4f5d90182",
+    "SOURCE_REGISTRY.json": "3d7f8fa675e1e068c2350b9c1dd7f188a950dcf772c3ab2fb190b93340a2bbab"
+  },
+  "cases_NOT_RUN": 16,
+  "source_registry_entries": 46,
+  "bibtex_key_parity": true,
+  "missing_case_source_keys": {},
+  "schema_checks": [
+    {
+      "contract": "research.experiment-spec.v0.1",
+      "status": "EXAMPLE_ACCEPTED",
+      "errors": []
+    },
+    {
+      "contract": "research.experiment-record.v0.1",
+      "status": "EXAMPLE_ACCEPTED",
+      "errors": []
+    }
+  ],
+  "domain_probes": [
+    {
+      "id": "independent regression residual",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "id": "analytical residual",
+      "actual": {
+        "max_abs_error": 1,
+        "mae": 1,
+        "rmse": 1
+      },
+      "expected": {
+        "max_abs_error": 1,
+        "mae": 1,
+        "rmse": 1
+      },
+      "pass": true
+    }
+  ],
+  "repository": "research",
+  "baseline": "a64c26466395886175cd0858555e7141c862ced8",
+  "status": "reserved",
+  "validation_level": "L0",
+  "license": "NOASSERTION"
+}
